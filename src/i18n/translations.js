@@ -145,7 +145,7 @@ export const translations = {
     happy_hosp: "Hospitals",
     happy_schools: "Schools",
     happy_agency: "Agency",
-    happy_market: "Supermarkets",
+    happy_market: "Super\u00ADmarkets",
   },
   bn: {
     support: "সাপোর্ট",

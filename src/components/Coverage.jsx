@@ -270,7 +270,7 @@ Message: ${form.msg}`;
                 required={!0}
                 className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED]"
               />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <select
                   value={form.area}
                   onChange={(e) =>
@@ -280,7 +280,7 @@ Message: ${form.msg}`;
                     })
                   }
                   required={!0}
-                  className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
+                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
                 >
                   <option value="">{tr("cov_area_ph")}</option>
                   <option value="Dhanmondi">{tr("area_dhanmondi")}</option>
@@ -294,7 +294,7 @@ Message: ${form.msg}`;
                       pkg: e.target.value,
                     })
                   }
-                  className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
+                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
                 >
                   <option value="">{tr("cov_pkg")}</option>
                   {packages.map((item) => (

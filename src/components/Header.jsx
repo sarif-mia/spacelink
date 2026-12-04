@@ -8,15 +8,15 @@ export default function Header() {
   return (
     <header className="sticky top-[var(--safe-area-inset-top)] z-40 w-full bg-white/85 glass border-b border-black/5">
       <div className="mx-auto max-w-[1280px] px-4 md:px-6 h-[72px] md:h-[84px] flex items-center justify-between gap-2">
-        <div className="flex items-center gap-3 md:gap-4 min-w-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 md:gap-4 min-w-0">
           <img
             src={logo}
             alt="SpaceLinkBD"
-            className="w-[46px] h-[46px] md:w-[52px] md:h-[52px] rounded-[14px] object-cover shadow bg-white shrink-0"
+            className="w-[40px] h-[40px] sm:w-[46px] sm:h-[46px] md:w-[52px] md:h-[52px] rounded-[12px] sm:rounded-[14px] object-cover shadow bg-white shrink-0"
           />
           <div className="flex flex-col leading-none min-w-0">
             <span
-              className="font-black tracking-tight text-[20px] md:text-[30px] text-[#1E1B4B] whitespace-nowrap"
+              className="font-black tracking-tight text-[20px] md:text-[30px] text-[#1E1B4B] truncate"
               style={{
                 fontWeight: 900,
                 letterSpacing: "-0.02em",
@@ -24,7 +24,7 @@ export default function Header() {
             >
               SpaceLinkBD
             </span>
-            <span className="font-extrabold tracking-[0.18em] text-[9px] md:text-[11px] text-[#7C3AED] mt-[2px] whitespace-nowrap">
+            <span className="font-extrabold tracking-[0.1em] sm:tracking-[0.18em] text-[8px] sm:text-[9px] md:text-[11px] text-[#7C3AED] mt-[2px] truncate">
               {tr("footer_tag")}
             </span>
           </div>
@@ -75,7 +75,7 @@ export default function Header() {
               09644-840180
             </a>
           </div>
-          <div className="md:hidden flex items-center rounded-full bg-[#1E1B4B] p-1 gap-1">
+          <div className="hidden sm:flex md:hidden items-center rounded-full bg-[#1E1B4B] p-1 gap-1">
             <a
               href="tel:+8809644840180"
               className="h-[32px] px-3 rounded-full bg-white text-[#1E1B4B] font-black text-[11px] flex items-center"
@@ -85,13 +85,14 @@ export default function Header() {
           </div>
           <button
             onClick={() => setLang((prev) => (prev === "en" ? "bn" : "en"))}
-            className="h-[38px] md:h-[42px] px-3 md:px-4 rounded-full border border-black/10 bg-white flex items-center gap-1.5 font-extrabold text-[12px] md:text-[13px] hover:bg-black/5 transition-colors"
+            className="h-[38px] md:h-[42px] px-3 md:px-4 rounded-full border border-black/10 bg-white flex items-center gap-1.5 whitespace-nowrap font-extrabold text-[12px] md:text-[13px] hover:bg-black/5 transition-colors"
           >
             {"\uD83C\uDF10 "}
             {lang === "en" ? "বাংলা" : "EN"}
           </button>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
+            aria-label="Menu"
             className="lg:hidden w-[38px] h-[38px] rounded-full bg-white border border-black/10 flex items-center justify-center"
           >
             <span className="text-[18px] font-black">{menuOpen ? "✕" : "☰"}</span>

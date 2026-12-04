@@ -207,10 +207,10 @@ export default function Footer() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className={`rounded-[18px] h-[88px] flex items-center gap-3 px-4 shadow hover:-translate-y-1 transition-transform ${item.special ? "bg-[#EE3124] text-white border-2 border-white/20" : "bg-white text-[#1E1B4B]"}`}
+                  className={`rounded-[18px] h-[88px] flex items-center gap-2.5 px-3 shadow hover:-translate-y-1 transition-transform ${item.special ? "bg-[#EE3124] text-white border-2 border-white/20" : "bg-white text-[#1E1B4B]"}`}
                 >
                   <div
-                    className={`w-11 h-11 rounded-[12px] flex items-center justify-center text-[20px] ${item.special ? "bg-white" : ""}`}
+                    className={`w-10 h-10 shrink-0 rounded-[12px] flex items-center justify-center text-[20px] ${item.special ? "bg-white" : ""}`}
                     style={
                       !item.special
                         ? {
@@ -222,7 +222,7 @@ export default function Footer() {
                     {item.icon}
                   </div>
                   <span
-                    className="font-black text-[13px] leading-tight"
+                    className="min-w-0 font-black text-[13px] leading-tight hyphens-manual [overflow-wrap:anywhere]"
                     style={
                       item.special
                         ? {}
