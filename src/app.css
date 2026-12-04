@@ -1,0 +1,83 @@
+/* Bengali typography: Latin letters/digits stay in Outfit, Bengali glyphs fall through to
+   Noto Sans Bengali (body) and Anek Bangla (headings / bold UI). */
+:root{--surface:#FFFEFB;--ink:#1E1B4B;--purple:#7C3AED;--font-en:'Outfit','Space Grotesk',system-ui,sans-serif;--font-bn:'Outfit','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;--font-bn-heading:'Outfit','Anek Bangla','Noto Sans Bengali',system-ui,sans-serif}
+
+html{scroll-behavior:smooth}
+h1,h2,h3{font-family:'Outfit',system-ui,sans-serif}
+html:not(.lang-bn) body{font-family:var(--font-en)}
+
+html.lang-bn body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+html.lang-bn *{font-family:var(--font-bn) !important;letter-spacing:normal !important}
+html.lang-bn h1, html.lang-bn h2, html.lang-bn h3, html.lang-bn h4,
+html.lang-bn button, html.lang-bn .font-black, html.lang-bn .font-extrabold{
+  font-family:var(--font-bn-heading) !important;
+}
+html.lang-bn .font-black{font-weight:800}
+html.lang-bn h1, html.lang-bn h2, html.lang-bn h3, html.lang-bn h4{line-height:1.3 !important;padding-block:0.04em}
+html.lang-bn p, html.lang-bn li, html.lang-bn label, html.lang-bn textarea{line-height:1.7}
+html.lang-bn .leading-none, html.lang-bn .leading-tight, html.lang-bn [class*="leading-["]{line-height:1.35 !important}
+html.lang-bn [data-keep-en]{font-family:var(--font-en) !important}
+
+.sl-sup-label{display:none;margin-right:6px;font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
+@media (min-width:768px) and (max-width:1023px){.sl-sup-label{display:inline}}
+@media (min-width:1280px){.sl-sup-label{display:inline}}
+.sl-foot-sup{display:flex;align-items:center;gap:8px;width:fit-content;margin-top:12px;padding:8px 14px;border-radius:9999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:13px;transition:background .2s}
+.sl-foot-sup:hover{background:rgba(255,255,255,.16)}
+.glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@keyframes pulse-wa{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.75)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.shine-border{background:linear-gradient(90deg,#FFD700,#FFA500,#FFD700,#FFF8DC,#FFD700);background-size:200% 100%;animation:shine 2.5s linear infinite}
+@keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float2{0%,100%{transform:translateY(0) translateX(0)}50%{transform:translateY(-8px) translateX(6px)}}
+@keyframes orbitSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes orbitSpinRev{0%{transform:rotate(360deg)}100%{transform:rotate(0deg)}}
+@keyframes cableGlow{0%{stroke-dashoffset:0;opacity:0.6}50%{opacity:1}100%{stroke-dashoffset:-200;opacity:0.6}}
+@keyframes bdixPulse{0%{transform:scale(1);opacity:0.8}50%{transform:scale(1.4);opacity:0}100%{transform:scale(1.8);opacity:0}}
+@keyframes drift{0%{transform:translateX(-10%)}100%{transform:translateX(10%)}}
+@keyframes confettiFall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(420px) rotate(720deg);opacity:0}}
+@keyframes radar{0%{transform:scale(0.5);opacity:0.8}100%{transform:scale(2.5);opacity:0}}
+@keyframes popBounce{0%{transform:scale(0) rotate(-15deg)}60%{transform:scale(1.2) rotate(8deg)}80%{transform:scale(0.95) rotate(-4deg)}100%{transform:scale(1) rotate(0deg)}}
+@keyframes stickerWiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes gridMove{0%{transform:translateX(0)}100%{transform:translateX(40px)}}
+@keyframes speedLine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
+@keyframes fiberLight{0%{stroke-dashoffset:600;opacity:0}10%{opacity:1}90%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mbpsPulse{0%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.2);filter:brightness(1.3)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0.2}}
+@keyframes wifiWave{0%{transform:scale(0.5);opacity:0.8}100%{transform:scale(2.2);opacity:0}}
+@keyframes clockRotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes clockRotateMin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes pingWave{0%{transform:translateX(0)}100%{transform:translateX(-60px)}}
+@keyframes pingDot{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+@keyframes lightningFlash{0%,90%,100%{opacity:0}92%,96%{opacity:1}94%{opacity:0.3}}
+@keyframes lightningMove{0%{transform:translateX(-200%) skewX(-12deg)}100%{transform:translateX(200%) skewX(-12deg)}}
+@keyframes playPulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes playWave{0%{transform:scale(0.6);opacity:0.8}100%{transform:scale(2.6);opacity:0}}
+@keyframes runMove{0%{transform:translateX(-10px)}50%{transform:translateX(10px)}100%{transform:translateX(-10px)}}
+@keyframes timerTick{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes morphBlob{0%{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%}50%{border-radius:30% 60% 70% 40% / 50% 60% 30% 60%}100%{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%}}
+@keyframes rackBlink{0%,100%{opacity:0.2}50%{opacity:1}}
+@keyframes filmStripMove{0%{transform:translateX(0)}100%{transform:translateX(-80px)}}
+@keyframes folderOpen{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.8)}}
+@keyframes magnetSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes controllerVibe{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px) rotate(-1deg)}75%{transform:translateX(1px) rotate(1deg)}}
+@keyframes streamingExpand{0%{transform:scale(0.5);opacity:0.9}100%{transform:scale(2);opacity:0}}
+@keyframes antennaSignal{0%{transform:scale(0.5);opacity:0.8}100%{transform:scale(2.5);opacity:0}}
+@keyframes cacheFill{0%{width:10%}50%{width:95%}100%{width:10%}}
+@keyframes skylineWindow{0%,100%{opacity:0.2}50%{opacity:1}}
+@keyframes radarSweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes ripplePulse{0%{transform:scale(0.8);opacity:0.8}100%{transform:scale(2.8);opacity:0}}
+@keyframes fiberDash{0%{stroke-dashoffset:200}100%{stroke-dashoffset:0}}
+@keyframes meshPulse{0%{transform:scale(1);opacity:0.8}50%{transform:scale(1.3);opacity:1}100%{transform:scale(1);opacity:0.8}}
+@keyframes meshLine{0%{opacity:0.2}50%{opacity:0.8}100%{opacity:0.2}}
+@keyframes wifiExpand{0%{transform:scale(0.6);opacity:0.9}100%{transform:scale(1.8);opacity:0}}
+@keyframes signalBar{0%{height:20%}100%{height:100%}}
+@keyframes soundWave{0%{transform:scaleY(0.3)}50%{transform:scaleY(1)}100%{transform:scaleY(0.3)}}
+@keyframes graphMove{0%{transform:translateX(0)}100%{transform:translateX(-40px)}}
+@keyframes qrGlow{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0.3)}50%{box-shadow:0 0 0 12px rgba(124,58,237,0.15),0 0 30px rgba(124,58,237,0.2)}}
+@keyframes typingBlink{0%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes pinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes dotGridMove{0%{background-position:0 0}100%{background-position:40px 40px}}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-track{animation:marqueeScroll 22s linear infinite}
+.marquee-track:hover{animation-play-state:paused}

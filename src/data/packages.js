@@ -1,0 +1,108 @@
+import { useMemo } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
+
+// Internet packages. `descKey` is a translation key.
+export const PACKAGES = [
+  {
+    name: "Earth",
+    speed: "25",
+    unit: "Mbps",
+    price: "৳500",
+    color: "#8B5E3C",
+    orbit: "#D6C7B8",
+    glow: "from-amber-700 to-stone-500",
+    icon: "🌍",
+    badge: "",
+    descKey: "pkg_d_1",
+  },
+  {
+    name: "Mercury",
+    speed: "40",
+    unit: "Mbps",
+    price: "৳700",
+    color: "#9CA3AF",
+    orbit: "#E5E7EB",
+    glow: "from-zinc-400 to-zinc-600",
+    icon: "☿️",
+    badge: "",
+    descKey: "pkg_d_2",
+  },
+  {
+    name: "Venus",
+    speed: "50",
+    unit: "Mbps",
+    price: "৳800",
+    color: "#F59E0B",
+    orbit: "#FDE68A",
+    glow: "from-orange-400 to-amber-300",
+    icon: "♀️",
+    badge: "",
+    descKey: "pkg_d_3",
+  },
+  {
+    name: "Mars",
+    speed: "80",
+    unit: "Mbps",
+    price: "৳1000",
+    color: "#EF4444",
+    orbit: "#FCA5A5",
+    glow: "from-red-500 to-orange-600",
+    icon: "♂️",
+    badge: "",
+    descKey: "pkg_d_4",
+  },
+  {
+    name: "Jupiter",
+    speed: "150",
+    unit: "Mbps",
+    price: "৳1500",
+    color: "#FBBF24",
+    orbit: "#FDE68A",
+    glow: "from-yellow-400 to-amber-600",
+    icon: "♃",
+    badge: "BEST VALUE",
+    descKey: "pkg_d_5",
+  },
+  {
+    name: "Saturn",
+    speed: "200",
+    unit: "Mbps",
+    price: "৳3000",
+    color: "#D9C7A1",
+    orbit: "#E7D8B8",
+    glow: "from-stone-300 to-amber-200",
+    icon: "♄",
+    badge: "PREMIUM",
+    descKey: "pkg_d_6",
+  },
+  {
+    name: "Uranus",
+    speed: "250",
+    unit: "Mbps",
+    price: "৳3000",
+    color: "#06B6D4",
+    orbit: "#A5F3FC",
+    glow: "from-cyan-400 to-teal-300",
+    icon: "⛢",
+    badge: "",
+    descKey: "pkg_d_7",
+  },
+  {
+    name: "Neptune",
+    speed: "300",
+    unit: "Mbps",
+    price: "৳4000",
+    color: "#3B82F6",
+    orbit: "#BFDBFE",
+    glow: "from-blue-500 to-indigo-600",
+    icon: "♆",
+    badge: "ULTRA",
+    descKey: "pkg_d_8",
+  },
+];
+
+/** Packages with `desc` translated into the active language. */
+export function usePackages() {
+  const { tr } = useLanguage();
+  return useMemo(() => PACKAGES.map((p) => ({ ...p, desc: tr(p.descKey) })), [tr]);
+}
