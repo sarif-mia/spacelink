@@ -1,6 +1,6 @@
 /* Bengali typography: Latin letters/digits stay in Outfit, Bengali glyphs fall through to
    Noto Sans Bengali (body) and Anek Bangla (headings / bold UI). */
-:root{--safe-area-inset-top:env(safe-area-inset-top,0px);--surface:#FFFEFB;--ink:#1E1B4B;--purple:#7C3AED;--font-en:'Outfit','Space Grotesk',system-ui,sans-serif;--font-bn:'Outfit','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;--font-bn-heading:'Outfit','Anek Bangla','Noto Sans Bengali',system-ui,sans-serif}
+:root{--safe-area-inset-top:env(safe-area-inset-top,0px);--surface:#FFFEFB;--ink:#1E1B4B;--purple:#7C3AED;--font-en:'Outfit',system-ui,sans-serif;--font-bn:'Outfit','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;--font-bn-heading:'Outfit','Anek Bangla','Noto Sans Bengali',system-ui,sans-serif}
 
 html{scroll-behavior:smooth}
 h1,h2,h3{font-family:'Outfit',system-ui,sans-serif}
@@ -81,3 +81,18 @@ html.lang-bn [data-keep-en]{font-family:var(--font-en) !important}
 @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .marquee-track{animation:marqueeScroll 22s linear infinite}
 .marquee-track:hover{animation-play-state:paused}
+
+/* Anchor links (#packages etc.) stop below the sticky header instead of under it. */
+section[id]{scroll-margin-top:80px}
+@media (min-width:768px){section[id]{scroll-margin-top:92px}}
+
+/* Respect the OS "reduce motion" setting. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+/* Mobile menu panel sits directly under the sticky header (72px, 84px from md). */
+.sl-mobile-menu{top:calc(72px + var(--safe-area-inset-top));animation:slMenuIn .18s ease-out}
+@media (min-width:768px){.sl-mobile-menu{top:calc(84px + var(--safe-area-inset-top))}}
+@keyframes slMenuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}

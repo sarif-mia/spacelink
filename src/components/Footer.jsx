@@ -1,6 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext";
 import logo from "../assets/logo.jpg";
-import { developerUrl } from "../data/contact";
+import { developerUrl, supportPhone } from "../data/contact";
 
 export default function Footer() {
   const { tr } = useLanguage();
@@ -243,6 +243,8 @@ export default function Footer() {
             <img
               src={logo}
               alt="SpaceLinkBD"
+              loading="lazy"
+              decoding="async"
               className="w-[48px] h-[48px] rounded-[14px] object-cover bg-white"
             />
             <div>
@@ -262,9 +264,9 @@ export default function Footer() {
           <p className="text-[13px] font-semibold text-white/50 max-w-[320px]">
             {tr("slogan")}
             {tr("slogan_tail")}
-            <a href="tel:+8809644840180" className="sl-foot-sup">
+            <a href={`tel:${supportPhone.tel}`} className="sl-foot-sup">
               {"\uD83D\uDCDE "}
-              {tr("support_hotline")}: 09644-840180
+              {tr("support_hotline")}: {supportPhone.display}
             </a>
           </p>
         </div>

@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n/LanguageContext";
+import { waLink } from "../data/contact";
 
 export default function WhatsAppButton() {
   const { tr } = useLanguage();
@@ -12,7 +13,7 @@ export default function WhatsAppButton() {
         <div className="w-3 h-3 bg-[#111B21] rotate-45 absolute -bottom-1 right-6" />
       </div>
       <a
-        href="https://wa.me/8801910408121?text=Hello%20SpaceLinkBD%20I%20need%20connection"
+        href={waLink("Hello SpaceLinkBD I need connection")}
         target="_blank"
         rel="noopener noreferrer"
         className="relative w-[60px] h-[60px] md:w-[64px] md:h-[64px] rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.45),0_4px_12px_rgba(0,0,0,0.15)] hover:scale-105 active:scale-95 transition-transform"

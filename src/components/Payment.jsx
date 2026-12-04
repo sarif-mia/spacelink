@@ -3,10 +3,12 @@ import { useLanguage } from "../i18n/LanguageContext";
 import qrBkash from "../assets/qr-bkash.png";
 import qrNagad from "../assets/qr-nagad.png";
 import qrRocket from "../assets/qr-rocket.png";
+import { rand } from "../lib/random";
+import { paymentNumber } from "../data/contact";
 
 export default function Payment() {
   const { tr } = useLanguage();
-  const typedNumber = useTypewriter("01410391353");
+  const typedNumber = useTypewriter(paymentNumber);
   return (
     <section id="payment" className="bg-white relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -20,7 +22,7 @@ export default function Payment() {
               left: `${(i * 23) % 100}%`,
               top: "-10px",
               background: ["#E2136E", "#F6921E", "#8A2BE2"][i % 3],
-              animation: `confettiFall ${3.5 + Math.random() * 2.5}s linear infinite ${i * 0.25}s`,
+              animation: `confettiFall ${3.5 + rand(i * 3 + 501) * 2.5}s linear infinite ${i * 0.25}s`,
             }}
           />
         ))}
@@ -140,14 +142,16 @@ export default function Payment() {
                 >
                   <img
                     src={item.qr}
-                    alt={`${item.name} QR`}
+                    alt={`${item.name} payment QR code`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-[180px] h-[180px] object-contain rounded-[12px]"
                   />
                   <p className="mt-4 font-black text-[11px] tracking-[0.18em] text-black/50">
                     {tr("pay_number")}
                   </p>
                   <p className="mt-1 font-black text-[20px] tracking-tight text-[#1E1B4B] min-h-[28px] flex items-center">
-                    {typedNumber || "01410391353"}
+                    {typedNumber || paymentNumber}
                     <span
                       className="ml-1 w-[2px] h-5 bg-[#1E1B4B] inline-block"
                       style={{

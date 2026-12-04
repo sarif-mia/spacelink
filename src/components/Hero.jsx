@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext";
 import logo from "../assets/logo.jpg";
+import { rand } from "../lib/random";
 
 export default function Hero() {
   const { tr } = useLanguage();
@@ -18,8 +19,8 @@ export default function Hero() {
             style={{
               left: `${(i * 47) % 100}%`,
               top: `${(i * 29) % 80}%`,
-              animation: `twinkle ${2 + Math.random() * 2}s infinite ${Math.random() * 2}s`,
-              opacity: 0.5 + Math.random() * 0.5,
+              animation: `twinkle ${2 + rand(i * 7 + 1) * 2}s infinite ${rand(i * 7 + 2) * 2}s`,
+              opacity: 0.5 + rand(i * 7 + 3) * 0.5,
             }}
           />
         ))}
@@ -112,8 +113,8 @@ export default function Hero() {
                   style={{
                     left: `${(i * 37) % 100}%`,
                     top: `${(i * 61) % 100}%`,
-                    opacity: 0.3 + Math.random() * 0.7,
-                    animation: `twinkle ${2 + Math.random() * 3}s infinite ${Math.random() * 2}s`,
+                    opacity: 0.3 + rand(i * 11 + 101) * 0.7,
+                    animation: `twinkle ${2 + rand(i * 11 + 102) * 3}s infinite ${rand(i * 11 + 103) * 2}s`,
                   }}
                 />
               ))}

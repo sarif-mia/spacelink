@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { email, waNumber } from "../data/contact";
+import { email, waLink, mapEmbedUrl } from "../data/contact";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePackages } from "../data/packages";
+import { rand } from "../lib/random";
 
 const EMPTY_FORM = {
   name: "",
@@ -17,31 +18,35 @@ export default function Coverage() {
   const packages = usePackages();
   const [form, setForm] = useState(EMPTY_FORM);
   const [submitted, setSubmitted] = useState(false);
+  const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+
+  const details = () =>
+    [
+      `Name: ${form.name}`,
+      `Address: ${form.address}`,
+      `Phone: ${form.phone}`,
+      `Area: ${form.area}`,
+      `Package: ${form.pkg}`,
+      `Message: ${form.msg}`,
+    ].join("\n");
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    window._waText = `Hello SpaceLinkBD%0AName: ${form.name}%0AAddress: ${form.address}%0APhone: ${form.phone}%0AArea: ${form.area}%0APackage: ${form.pkg}%0AMessage: ${form.msg}`;
   };
+
   const openWhatsApp = () => {
-    const text = window._waText || "Hello SpaceLinkBD I need connection";
-    window.open(
-      `https://wa.me/${waNumber}?text=${encodeURIComponent(decodeURIComponent(text))}`,
-      "_blank",
-    );
+    window.open(waLink(`Hello SpaceLinkBD\n${details()}`), "_blank", "noopener");
   };
+
   const openEmail = () => {
     const subject = `Connection Request - ${form.area} - ${form.name}`;
-    const body = `Name: ${form.name}
-Address: ${form.address}
-Phone: ${form.phone}
-Area: ${form.area}
-Package: ${form.pkg}
-Message: ${form.msg}`;
     window.open(
-      `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(details())}`,
       "_blank",
     );
   };
+
   return (
     <section id="coverage" className="bg-white relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -53,7 +58,7 @@ Message: ${form.msg}`;
               key={i}
               className="w-[14px] bg-[#1E1B4B]"
               style={{
-                height: `${30 + Math.random() * 70}%`,
+                height: `${30 + rand(i * 3 + 301) * 70}%`,
               }}
             >
               <div className="w-full h-full flex flex-col gap-[2px] p-[2px]">
@@ -64,7 +69,7 @@ Message: ${form.msg}`;
                     key={j}
                     className="w-[3px] h-[3px] bg-yellow-300"
                     style={{
-                      animation: `skylineWindow ${1.5 + Math.random() * 2}s ease-in-out infinite ${Math.random() * 2}s`,
+                      animation: `skylineWindow ${1.5 + rand(i * 13 + j * 3 + 401) * 2}s ease-in-out infinite ${rand(i * 13 + j * 3 + 402) * 2}s`,
                     }}
                   />
                 ))}
@@ -187,7 +192,7 @@ Message: ${form.msg}`;
                   className="w-full h-[320px] md:h-[380px] border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  src="https://maps.google.com/maps?q=104/A/12%20Babri%20Masjid%20Road%20Pulpar%20Mohammadpur%20Dhaka%201207&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src={mapEmbedUrl}
                 />
                 <div className="absolute top-1/2 left-[35%] -translate-x-1/2 -translate-y-1/2 pointer-events-none">
                   <div
@@ -236,51 +241,43 @@ Message: ${form.msg}`;
             <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-4 relative">
               <input
                 value={form.name}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    name: e.target.value,
-                  })
-                }
+                onChange={update("name")}
+                name="name"
+                autoComplete="name"
+                aria-label={tr("cov_name")}
                 placeholder={tr("cov_name")}
-                required={!0}
+                required
                 className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
               />
               <input
                 value={form.address}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    address: e.target.value,
-                  })
-                }
+                onChange={update("address")}
+                name="address"
+                autoComplete="street-address"
+                aria-label={tr("cov_addr")}
                 placeholder={tr("cov_addr")}
-                required={!0}
-                className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED]"
+                required
+                className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
               />
               <input
                 value={form.phone}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    phone: e.target.value,
-                  })
-                }
+                onChange={update("phone")}
+                name="phone"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                aria-label={tr("cov_phone")}
                 placeholder={tr("cov_phone")}
-                required={!0}
-                className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED]"
+                required
+                className="h-[48px] px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
               />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <select
                   value={form.area}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      area: e.target.value,
-                    })
-                  }
-                  required={!0}
-                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
+                  onChange={update("area")}
+                  aria-label={tr("cov_area")}
+                  required
+                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
                 >
                   <option value="">{tr("cov_area_ph")}</option>
                   <option value="Dhanmondi">{tr("area_dhanmondi")}</option>
@@ -288,13 +285,9 @@ Message: ${form.msg}`;
                 </select>
                 <select
                   value={form.pkg}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      pkg: e.target.value,
-                    })
-                  }
-                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none"
+                  onChange={update("pkg")}
+                  aria-label={tr("cov_pkg")}
+                  className="h-[48px] min-w-0 px-4 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20"
                 >
                   <option value="">{tr("cov_pkg")}</option>
                   {packages.map((item) => (
@@ -309,15 +302,12 @@ Message: ${form.msg}`;
               </div>
               <textarea
                 value={form.msg}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    msg: e.target.value,
-                  })
-                }
+                onChange={update("msg")}
+                name="message"
+                aria-label={tr("cov_msg")}
                 placeholder={tr("cov_msg")}
                 rows={3}
-                className="px-4 py-3 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] resize-none"
+                className="px-4 py-3 rounded-[14px] border border-black/10 bg-white font-semibold text-[14px] outline-none focus:border-[#7C3AED] focus:ring-2 focus:ring-[#7C3AED]/20 resize-none"
               />
               <button
                 type="submit"
@@ -327,16 +317,21 @@ Message: ${form.msg}`;
               </button>
             </form>
             {submitted && (
-              <div className="mt-6 rounded-[20px] bg-[#F5F3FF] border border-[#7C3AED]/20 p-5">
+              <div
+                role="status"
+                className="mt-6 rounded-[20px] bg-[#F5F3FF] border border-[#7C3AED]/20 p-5"
+              >
                 <p className="font-bold text-[14px] text-[#1E1B4B]">{tr("cov_success")}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <button
+                    type="button"
                     onClick={openWhatsApp}
                     className="h-[44px] px-6 rounded-full bg-[#25D366] text-white font-black text-[13px] shadow-[0_8px_20px_rgba(37,211,102,0.3)]"
                   >
                     {tr("cov_wa")}
                   </button>
                   <button
+                    type="button"
                     onClick={openEmail}
                     className="h-[44px] px-6 rounded-full bg-white border border-black/10 font-black text-[13px]"
                   >

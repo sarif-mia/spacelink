@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePackages } from "../data/packages";
+import { rand } from "../lib/random";
 
 export default function Packages() {
   const { lang, tr, bnN } = useLanguage();
@@ -16,8 +17,8 @@ export default function Packages() {
             style={{
               left: `${(i * 37) % 100}%`,
               top: `${(i * 61) % 100}%`,
-              opacity: 0.15 + Math.random() * 0.3,
-              animation: `twinkle ${2 + Math.random() * 3}s infinite ${Math.random() * 2}s`,
+              opacity: 0.15 + rand(i * 5 + 201) * 0.3,
+              animation: `twinkle ${2 + rand(i * 5 + 202) * 3}s infinite ${rand(i * 5 + 203) * 2}s`,
             }}
           />
         ))}

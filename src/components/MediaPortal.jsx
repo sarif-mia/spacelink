@@ -1,4 +1,5 @@
 import { useLanguage } from "../i18n/LanguageContext";
+import { mapUrl } from "../data/contact";
 
 export default function MediaPortal() {
   const { tr } = useLanguage();
@@ -146,7 +147,7 @@ export default function MediaPortal() {
                 </div>
               </div>
               <a
-                href="https://share.google/3WOd14o34dOYtFF0a"
+                href={mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="ml-4 mt-8 inline-flex h-[52px] w-fit px-8 rounded-full bg-white text-[#1E1B4B] font-black text-[14px] items-center justify-center hover:bg-[#F5F3FF] transition-colors shadow-[0_10px_30px_rgba(255,255,255,0.2)]"
