@@ -1,5 +1,6 @@
 import { useLanguage } from "../i18n/LanguageContext";
 import logo from "../assets/logo.jpg";
+import { developerUrl } from "../data/contact";
 
 export default function Footer() {
   const { tr } = useLanguage();
@@ -274,7 +275,15 @@ export default function Footer() {
             <div className="rounded-full bg-[#0F0E1A] px-5 py-2.5 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#FFD700] animate-pulse" />
               <span className="font-black text-[12px] tracking-wide text-[#FFD700]">
-                {tr("dev_by")}
+                {tr("dev_by")}{" "}
+                <a
+                  href={developerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Sarif
+                </a>
               </span>
             </div>
           </div>

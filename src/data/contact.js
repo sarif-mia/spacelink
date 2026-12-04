@@ -5,3 +5,4 @@ export const waNumber = "8801910408121";
 export const waLocal = "01910408121";
 export const hotline2 = "01410391353";
 export const email = "spacelinkbd.net@gmail.com";
+export const developerUrl = "https://sarif.aihrbd.com/";
