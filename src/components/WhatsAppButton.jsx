@@ -1,31 +1,55 @@
+import { useEffect, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 import { waLink } from "../data/contact";
 
 export default function WhatsAppButton() {
   const { tr } = useLanguage();
+  // Show the back-to-top button only once the visitor has scrolled down a bit.
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 600);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="fixed bottom-6 right-6 z-50 group">
-      <div className="absolute bottom-full right-0 mb-3 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-y-2 group-hover:translate-y-0">
-        <div className="px-4 py-2 rounded-full bg-[#111B21] text-white text-[13px] font-bold whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.3)] flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-          {tr("tooltip_wa")}
-        </div>
-        <div className="w-3 h-3 bg-[#111B21] rotate-45 absolute -bottom-1 right-6" />
-      </div>
-      <a
-        href={waLink("Hello SpaceLinkBD I need connection")}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative w-[60px] h-[60px] md:w-[64px] md:h-[64px] rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_8px_24px_rgba(37,211,102,0.45),0_4px_12px_rgba(0,0,0,0.15)] hover:scale-105 active:scale-95 transition-transform"
-        style={{
-          animation: "pulse-wa 2s infinite",
-        }}
-        aria-label={tr("tooltip_wa")}
+    <div className="fixed bottom-5 right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-center gap-2.5">
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label={tr("back_top")}
+        title={tr("back_top")}
+        tabIndex={showTop ? 0 : -1}
+        className={`w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#7C3AED] text-white border border-white/20 flex items-center justify-center shadow-[0_8px_20px_rgba(124,58,237,0.4)] hover:bg-[#6D28D9] active:scale-95 transition-all duration-300 ${showTop ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"}`}
       >
-        <svg viewBox="0 0 448 512" width="32" height="32" fill="white" aria-hidden="true">
-          <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+          <path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z" />
         </svg>
-      </a>
+      </button>
+      <div className="relative group">
+        <div className="absolute right-full top-1/2 -translate-y-1/2 mr-3 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none translate-x-2 group-hover:translate-x-0">
+          <div className="px-4 py-2 rounded-full bg-[#111B21] text-white text-[13px] font-bold whitespace-nowrap shadow-[0_8px_24px_rgba(0,0,0,0.3)] flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
+            {tr("tooltip_wa")}
+          </div>
+          <div className="w-3 h-3 bg-[#111B21] rotate-45 absolute top-1/2 -translate-y-1/2 -right-1" />
+        </div>
+        <a
+          href={waLink("Hello SpaceLinkBD I need connection")}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative w-[52px] h-[52px] md:w-[56px] md:h-[56px] rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_6px_18px_rgba(37,211,102,0.4),0_3px_8px_rgba(0,0,0,0.15)] hover:scale-105 active:scale-95 transition-transform"
+          style={{
+            animation: "pulse-wa 2s infinite",
+          }}
+          aria-label={tr("tooltip_wa")}
+        >
+          <svg viewBox="0 0 448 512" width="28" height="28" fill="white" aria-hidden="true">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+          </svg>
+        </a>
+      </div>
     </div>
   );
 }

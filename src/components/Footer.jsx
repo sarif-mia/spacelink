@@ -35,10 +35,7 @@ const Icon = {
   pin: (
     <path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7zm0 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />
   ),
-  facebook: (
-    <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z" />
-  ),
-  up: <path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8l-4.6 4.6L5 12z" />,
+  facebook: <path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z" />,
 };
 
 function Svg({ name, className = "w-[18px] h-[18px]" }) {
@@ -53,9 +50,7 @@ function ClientCard({ item, label, className = "" }) {
   return (
     <div
       className={`rounded-[18px] flex items-center gap-3 px-4 transition-transform hover:-translate-y-1 ${
-        item.special
-          ? "bg-[#D62B1F] text-white ring-2 ring-white/20"
-          : "bg-white text-[#1E1B4B]"
+        item.special ? "bg-[#D62B1F] text-white ring-2 ring-white/20" : "bg-white text-[#1E1B4B]"
       } ${className}`}
     >
       <div
@@ -110,7 +105,7 @@ export default function Footer() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7C3AED] to-transparent" />
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-[#7C3AED]/15 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-12 md:pt-16 pb-8 flex flex-col gap-12 md:gap-14">
+      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-12 md:pt-16 pb-40 md:pb-8 flex flex-col gap-12 md:gap-14">
         {/* Happy clients */}
         <div className="rounded-[28px] bg-white/[0.04] border border-white/10 p-5 md:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
@@ -136,7 +131,12 @@ export default function Footer() {
           </div>
           <div className="grid grid-cols-2 gap-3 md:hidden">
             {CLIENTS.map((item) => (
-              <ClientCard key={item.key} item={item} label={tr(item.key)} className="h-[80px] px-3" />
+              <ClientCard
+                key={item.key}
+                item={item}
+                label={tr(item.key)}
+                className="h-[80px] px-3"
+              />
             ))}
           </div>
         </div>
@@ -161,8 +161,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="mt-5 text-[14px] leading-relaxed text-white/60 max-w-[320px]">
-              <span className="font-bold text-white/90">{tr("slogan")}.</span>{" "}
-              {tr("footer_about")}
+              <span className="font-bold text-white/90">{tr("slogan")}.</span> {tr("footer_about")}
             </p>
             <p className="mt-6 text-[12px] font-black tracking-[0.18em] uppercase text-white/55">
               {tr("footer_follow")}
@@ -264,35 +263,26 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-6 border-t border-white/10 flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-5">
-          <p className="text-[13px] font-semibold text-white/55">{tr("footer_copy").replace("{year}", bnN(new Date().getFullYear()))}</p>
-          <div className="flex items-center gap-3">
-            <div className="relative rounded-full p-[1.5px] shine-border">
-              <div className="rounded-full bg-[#0F0E1A] px-5 py-2.5 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#FFD700] animate-pulse" />
-                <span className="font-black text-[12px] tracking-wide text-[#FFD700]">
-                  {tr("dev_by")}{" "}
-                  <a
-                    href={developerUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    Sarif
-                  </a>
-                </span>
-              </div>
+        {/* Bottom bar: centred stack on mobile, one row on desktop */}
+        <div className="pt-6 border-t border-white/10 flex flex-col items-center text-center gap-4 md:flex-row md:justify-between md:text-left md:gap-5">
+          <p className="text-[13px] font-semibold text-white/55">
+            {tr("footer_copy").replace("{year}", bnN(new Date().getFullYear()))}
+          </p>
+          <div className="relative rounded-full p-[1.5px] shine-border">
+            <div className="rounded-full bg-[#0F0E1A] px-4 md:px-5 py-2 md:py-2.5 flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#FFD700] animate-pulse" />
+              <span className="font-black text-[12px] tracking-wide text-[#FFD700]">
+                {tr("dev_by")}{" "}
+                <a
+                  href={developerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Sarif
+                </a>
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              aria-label={tr("back_top")}
-              title={tr("back_top")}
-              className="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-[#7C3AED] hover:-translate-y-0.5 transition-all"
-            >
-              <Svg name="up" />
-            </button>
           </div>
         </div>
       </div>
