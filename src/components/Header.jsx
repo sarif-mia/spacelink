@@ -3,7 +3,7 @@ import { useLanguage } from "../i18n/LanguageContext";
 import logo from "../assets/logo.jpg";
 import { supportPhone, waLink } from "../data/contact";
 
-const NAV = [
+export const NAV = [
   { id: "why", labelKey: "nav_why" },
   { id: "packages", labelKey: "nav_packages" },
   { id: "media", labelKey: "nav_media" },

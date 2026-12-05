@@ -21,8 +21,6 @@ html.lang-bn [data-keep-en]{font-family:var(--font-en) !important}
 .sl-sup-label{display:none;margin-right:6px;font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
 @media (min-width:768px) and (max-width:1023px){.sl-sup-label{display:inline}}
 @media (min-width:1280px){.sl-sup-label{display:inline}}
-.sl-foot-sup{display:flex;align-items:center;gap:8px;width:fit-content;margin-top:12px;padding:8px 14px;border-radius:9999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:13px;transition:background .2s}
-.sl-foot-sup:hover{background:rgba(255,255,255,.16)}
 .glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 @keyframes pulse-wa{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.75)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 @keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
