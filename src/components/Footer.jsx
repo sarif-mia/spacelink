@@ -83,7 +83,7 @@ function ColTitle({ children }) {
 }
 
 export default function Footer() {
-  const { tr } = useLanguage();
+  const { tr, bnN } = useLanguage();
 
   const goTo = (id) => (e) => {
     e.preventDefault();
@@ -266,7 +266,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-6 border-t border-white/10 flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-5">
-          <p className="text-[13px] font-semibold text-white/40">{tr("footer_copy")}</p>
+          <p className="text-[13px] font-semibold text-white/40">{tr("footer_copy").replace("{year}", bnN(new Date().getFullYear()))}</p>
           <div className="flex items-center gap-3">
             <div className="relative rounded-full p-[1.5px] shine-border">
               <div className="rounded-full bg-[#0F0E1A] px-5 py-2.5 flex items-center gap-2">
