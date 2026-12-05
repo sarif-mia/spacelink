@@ -105,7 +105,7 @@ export default function Footer() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#7C3AED] to-transparent" />
       <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[400px] rounded-full bg-[#7C3AED]/15 blur-[120px]" />
 
-      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-12 md:pt-16 pb-40 md:pb-8 flex flex-col gap-12 md:gap-14">
+      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-12 md:pt-16 pb-20 md:pb-8 flex flex-col gap-12 md:gap-14">
         {/* Happy clients */}
         <div className="rounded-[28px] bg-white/[0.04] border border-white/10 p-5 md:p-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
