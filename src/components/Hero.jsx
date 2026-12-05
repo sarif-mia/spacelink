@@ -5,7 +5,7 @@ import { rand } from "../lib/random";
 export default function Hero() {
   const { tr } = useLanguage();
   return (
-    <section className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-8 md:pt-14 pb-12 md:pb-20 overflow-hidden">
+    <section className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute -top-24 -left-20 w-[360px] h-[360px] bg-[#86EFAC]/40 rounded-full blur-[80px]" />
         <div className="absolute top-20 right-10 w-[420px] h-[420px] bg-[#FDBA74]/40 rounded-full blur-[90px]" />
@@ -61,7 +61,7 @@ export default function Hero() {
           />
         </svg>
       </div>
-      <div className="relative grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-10 items-center">
+      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-8 md:pt-14 pb-12 md:pb-20 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-10 items-center">
         <div className="flex flex-col gap-5">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1B4B] text-white text-[12px] md:text-[13px] font-extrabold tracking-wide w-fit">
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" /> {tr("badge_avail")}
