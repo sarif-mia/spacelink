@@ -3,7 +3,7 @@ import logo from "../assets/logo.jpg";
 import { rand } from "../lib/random";
 
 export default function Hero() {
-  const { tr } = useLanguage();
+  const { tr, bnN } = useLanguage();
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
@@ -61,40 +61,63 @@ export default function Hero() {
           />
         </svg>
       </div>
-      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-8 md:pt-14 pb-12 md:pb-20 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-10 items-center">
-        <div className="flex flex-col gap-5">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1B4B] text-white text-[12px] md:text-[13px] font-extrabold tracking-wide w-fit">
+      <div className="relative mx-auto max-w-[1280px] px-4 md:px-6 pt-6 md:pt-14 pb-10 md:pb-20 grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-8 md:gap-10 items-center">
+        <div className="flex flex-col gap-4 md:gap-5">
+          <div className="inline-flex items-center gap-2 px-3.5 md:px-4 py-2 rounded-full bg-[#1E1B4B] text-white text-[11px] sm:text-[12px] md:text-[13px] font-extrabold tracking-wide w-fit">
             <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" /> {tr("badge_avail")}
           </div>
           <h1
-            className="font-black leading-[0.9] tracking-[-0.03em] text-[46px] md:text-[72px] bg-gradient-to-br from-[#7C3AED] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent"
+            className="font-black leading-[0.9] tracking-[-0.03em] text-[44px] sm:text-[52px] md:text-[72px] bg-gradient-to-br from-[#7C3AED] via-[#A855F7] to-[#EC4899] bg-clip-text text-transparent"
             style={{
               fontWeight: 900,
             }}
           >
             {tr("hero_headline")}
           </h1>
-          <p className="text-[18px] md:text-[20px] leading-[1.4] font-semibold text-[#1E1B4B]/70 max-w-[560px]">
+          <p className="text-[16px] sm:text-[18px] md:text-[20px] leading-[1.5] font-semibold text-[#1E1B4B]/75 max-w-[560px]">
             {tr("hero_sub")}
           </p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 pt-1 md:pt-2">
             <a
               href="#coverage"
-              className="h-[54px] px-8 rounded-full bg-[#1E1B4B] text-white font-black text-[15px] flex items-center justify-center hover:bg-black transition-colors shadow-[0_10px_30px_rgba(30,27,75,0.25)]"
+              className="h-[52px] md:h-[54px] px-4 sm:px-8 rounded-full bg-[#1E1B4B] text-white font-black text-[14px] md:text-[15px] flex items-center justify-center hover:bg-black transition-colors shadow-[0_10px_30px_rgba(30,27,75,0.25)]"
             >
               {tr("hero_check")}
             </a>
             <a
               href="#packages"
-              className="h-[54px] px-8 rounded-full bg-white border-2 border-[#1E1B4B] text-[#1E1B4B] font-black text-[15px] flex items-center justify-center hover:bg-[#1E1B4B] hover:text-white transition-colors"
+              className="h-[52px] md:h-[54px] px-4 sm:px-8 rounded-full bg-white border-2 border-[#1E1B4B] text-[#1E1B4B] font-black text-[14px] md:text-[15px] flex items-center justify-center hover:bg-[#1E1B4B] hover:text-white transition-colors"
             >
               {tr("hero_view")}
             </a>
           </div>
+          <dl className="mt-1 grid grid-cols-3 rounded-[20px] bg-white/70 border border-[#1E1B4B]/10 backdrop-blur-sm divide-x divide-[#1E1B4B]/10 max-w-[520px]">
+            {[
+              { v: "1000", u: "Mbps", l: tr("hero_stat_speed") },
+              { v: "24/7", l: tr("hero_stat_support") },
+              { v: "300+", l: tr("hero_stat_tv") },
+            ].map((s) => (
+              <div key={s.l} className="px-2 sm:px-4 py-3 text-center">
+                <dt className="sr-only">{s.l}</dt>
+                <dd className="font-black text-[18px] sm:text-[22px] leading-none text-[#1E1B4B]">
+                  {bnN(s.v)}
+                  {s.u && (
+                    <span className="ml-0.5 text-[11px] sm:text-[12px] text-[#7C3AED]">{s.u}</span>
+                  )}
+                </dd>
+                <dd
+                  aria-hidden="true"
+                  className="mt-1.5 text-[11px] sm:text-[12px] font-bold leading-tight text-[#1E1B4B]/65"
+                >
+                  {s.l}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
         <div className="relative">
           <div className="absolute -inset-4 bg-gradient-to-br from-[#7C3AED] via-[#EC4899] to-[#F59E0B] rounded-[36px] blur-[22px] opacity-25" />
-          <div className="relative rounded-[32px] overflow-hidden border border-white/20 shadow-[0_30px_80px_rgba(30,27,75,0.35)] h-[380px] md:h-[440px] flex items-center justify-center bg-[#08081A]">
+          <div className="relative rounded-[28px] md:rounded-[32px] overflow-hidden border border-white/20 shadow-[0_30px_80px_rgba(30,27,75,0.35)] h-[230px] sm:h-[320px] md:h-[440px] flex items-center justify-center bg-[#08081A]">
             <div className="absolute inset-0 bg-gradient-to-br from-[#0A0A23] via-[#1E1B4B] to-[#2D1B69]" />
             <div
               className="absolute inset-0 opacity-70"
@@ -189,15 +212,15 @@ export default function Hero() {
                 <animate attributeName="r" values="2;5;2" dur="1.8s" repeatCount="indefinite" />
               </circle>
             </svg>
-            <div className="relative z-10 flex flex-col items-center text-center gap-5 p-8">
+            <div className="relative z-10 flex flex-col items-center text-center gap-3 md:gap-5 p-6 md:p-8">
               <img
                 src={logo}
                 alt="SpaceLinkBD"
-                className="w-[80px] h-[80px] rounded-[20px] object-cover bg-white shadow-[0_8px_30px_rgba(255,255,255,0.3)] border border-white/30"
+                className="w-[56px] h-[56px] md:w-[80px] md:h-[80px] rounded-[16px] md:rounded-[20px] object-cover bg-white shadow-[0_8px_30px_rgba(255,255,255,0.3)] border border-white/30"
               />
               <div className="flex flex-col items-center">
                 <h2
-                  className="font-black text-[40px] md:text-[56px] leading-[0.9] tracking-tight text-white"
+                  className="font-black text-[34px] sm:text-[40px] md:text-[56px] leading-[0.9] tracking-tight text-white"
                   style={{
                     fontWeight: 900,
                     textShadow: "0 0 30px rgba(124,58,237,0.6)",
@@ -205,10 +228,10 @@ export default function Hero() {
                 >
                   SpaceLinkBD
                 </h2>
-                <p className="mt-3 font-extrabold tracking-[0.22em] text-[12px] md:text-[13px] text-[#A78BFA]">
+                <p className="mt-2 md:mt-3 font-extrabold tracking-[0.22em] text-[11px] md:text-[13px] text-[#A78BFA]">
                   {tr("footer_tag")}
                 </p>
-                <div className="mt-6 flex items-center gap-2">
+                <div className="mt-4 md:mt-6 flex items-center gap-2">
                   <span className="w-8 h-[2px] bg-gradient-to-r from-transparent to-[#7C3AED]" />
                   <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse shadow-[0_0_10px_#22C55E]" />
                   <span className="w-8 h-[2px] bg-gradient-to-l from-transparent to-[#EC4899]" />
