@@ -4,11 +4,11 @@
 /** Main support hotline. */
 export const supportPhone = { display: "09644-840180", tel: "+8809644840180" };
 /** Second support number. */
-export const supportPhone2 = { display: "01913-340478", tel: "+8801913340478" };
+export const supportPhone2 = { display: "01410-391353", tel: "+8801410391353" };
 
 /** WhatsApp support (wa.me needs the international number without "+"). */
-export const waNumber = "8801910408121";
-export const waLocal = "01910408121";
+export const waNumber = "8801410391353";
+export const waLocal = "01410391353";
 export const waLink = (text) =>
   `https://wa.me/${waNumber}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
