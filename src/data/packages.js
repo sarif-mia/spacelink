@@ -2,6 +2,8 @@ import { useMemo } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
 
 // Internet packages. `descKey` is a translation key.
+// `color` is the planet colour (decoration); `ink` is a darker shade of it
+// that stays readable as text or behind white text on a white card.
 export const PACKAGES = [
   {
     name: "Earth",
@@ -9,6 +11,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳500",
     color: "#8B5E3C",
+    ink: "#7A4F2E",
     orbit: "#D6C7B8",
     glow: "from-amber-700 to-stone-500",
     icon: "🌍",
@@ -21,6 +24,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳700",
     color: "#9CA3AF",
+    ink: "#4B5563",
     orbit: "#E5E7EB",
     glow: "from-zinc-400 to-zinc-600",
     icon: "☿️",
@@ -33,6 +37,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳800",
     color: "#F59E0B",
+    ink: "#B45309",
     orbit: "#FDE68A",
     glow: "from-orange-400 to-amber-300",
     icon: "♀️",
@@ -45,6 +50,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳1000",
     color: "#EF4444",
+    ink: "#DC2626",
     orbit: "#FCA5A5",
     glow: "from-red-500 to-orange-600",
     icon: "♂️",
@@ -57,6 +63,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳1500",
     color: "#FBBF24",
+    ink: "#A16207",
     orbit: "#FDE68A",
     glow: "from-yellow-400 to-amber-600",
     icon: "♃",
@@ -69,6 +76,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳3000",
     color: "#D9C7A1",
+    ink: "#8A6A35",
     orbit: "#E7D8B8",
     glow: "from-stone-300 to-amber-200",
     icon: "♄",
@@ -81,6 +89,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳3000",
     color: "#06B6D4",
+    ink: "#0E7490",
     orbit: "#A5F3FC",
     glow: "from-cyan-400 to-teal-300",
     icon: "⛢",
@@ -93,6 +102,7 @@ export const PACKAGES = [
     unit: "Mbps",
     price: "৳4000",
     color: "#3B82F6",
+    ink: "#2563EB",
     orbit: "#BFDBFE",
     glow: "from-blue-500 to-indigo-600",
     icon: "♆",

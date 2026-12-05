@@ -17,9 +17,9 @@ const CLIENTS = [
   { key: "happy_pizza", icon: "🍕", color: "#EE3124", bg: "#FFF1F0", special: true },
   { key: "happy_banks", icon: "🏦", color: "#1E3A8A", bg: "#EFF6FF" },
   { key: "happy_hosp", icon: "🏥", color: "#DC2626", bg: "#FEF2F2" },
-  { key: "happy_schools", icon: "🎓", color: "#059669", bg: "#ECFDF5" },
+  { key: "happy_schools", icon: "🎓", color: "#047857", bg: "#ECFDF5" },
   { key: "happy_agency", icon: "💼", color: "#7C3AED", bg: "#F5F3FF" },
-  { key: "happy_market", icon: "🛒", color: "#EA580C", bg: "#FFF7ED" },
+  { key: "happy_market", icon: "🛒", color: "#C2410C", bg: "#FFF7ED" },
 ];
 
 const Icon = {
@@ -54,7 +54,7 @@ function ClientCard({ item, label, className = "" }) {
     <div
       className={`rounded-[18px] flex items-center gap-3 px-4 transition-transform hover:-translate-y-1 ${
         item.special
-          ? "bg-[#EE3124] text-white ring-2 ring-white/20"
+          ? "bg-[#D62B1F] text-white ring-2 ring-white/20"
           : "bg-white text-[#1E1B4B]"
       } ${className}`}
     >
@@ -164,7 +164,7 @@ export default function Footer() {
               <span className="font-bold text-white/90">{tr("slogan")}.</span>{" "}
               {tr("footer_about")}
             </p>
-            <p className="mt-6 text-[12px] font-black tracking-[0.18em] uppercase text-white/40">
+            <p className="mt-6 text-[12px] font-black tracking-[0.18em] uppercase text-white/55">
               {tr("footer_follow")}
             </p>
             <div className="mt-3 flex gap-2.5">
@@ -266,7 +266,7 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="pt-6 border-t border-white/10 flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-5">
-          <p className="text-[13px] font-semibold text-white/40">{tr("footer_copy").replace("{year}", bnN(new Date().getFullYear()))}</p>
+          <p className="text-[13px] font-semibold text-white/55">{tr("footer_copy").replace("{year}", bnN(new Date().getFullYear()))}</p>
           <div className="flex items-center gap-3">
             <div className="relative rounded-full p-[1.5px] shine-border">
               <div className="rounded-full bg-[#0F0E1A] px-5 py-2.5 flex items-center gap-2">

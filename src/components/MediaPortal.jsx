@@ -81,7 +81,7 @@ export default function MediaPortal() {
                   </div>
                 </div>
               </div>
-              <p className="mt-2 text-[16px] font-semibold text-[#1E1B4B]/60">{tr("media_sub")}</p>
+              <p className="mt-2 text-[16px] font-semibold text-[#1E1B4B]/75">{tr("media_sub")}</p>
             </div>
           </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#1E1B4B] text-white text-[12px] font-black">
@@ -215,7 +215,11 @@ export default function MediaPortal() {
                 className="w-12 h-12 rounded-[14px] flex items-center justify-center text-[22px] relative"
                 style={{
                   background: item.color,
-                  animation: `${item.anim} ${i === 1 ? "2s linear infinite" : i === 2 ? "0.3s ease-in-out infinite" : "2s ease-in-out infinite"}`,
+                  // Tiles 3–5 animate a child (ring / bar) instead of the tile itself.
+                  animation:
+                    i > 2
+                      ? undefined
+                      : `${item.anim} ${i === 1 ? "2s linear infinite" : i === 2 ? "0.3s ease-in-out infinite" : "2s ease-in-out infinite"}`,
                 }}
               >
                 {item.icon}
@@ -238,7 +242,7 @@ export default function MediaPortal() {
               </div>
               <div className="relative">
                 <h4 className="font-extrabold text-[16px]">{item.title}</h4>
-                <p className="text-[12px] font-semibold text-black/50 mt-1">{item.desc}</p>
+                <p className="text-[12px] font-semibold text-black/60 mt-1">{item.desc}</p>
                 {i === 5 && (
                   <div className="mt-2 h-1.5 w-full bg-black/5 rounded-full overflow-hidden">
                     <div

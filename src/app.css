@@ -18,7 +18,7 @@ html.lang-bn p, html.lang-bn li, html.lang-bn label, html.lang-bn textarea{line-
 html.lang-bn .leading-none, html.lang-bn .leading-tight, html.lang-bn [class*="leading-["]{line-height:1.35 !important}
 html.lang-bn [data-keep-en]{font-family:var(--font-en) !important}
 
-.sl-sup-label{display:none;margin-right:6px;font-size:10px;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
+.sl-sup-label{display:none;margin-right:6px;font-size:10px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
 @media (min-width:768px) and (max-width:1023px){.sl-sup-label{display:inline}}
 @media (min-width:1280px){.sl-sup-label{display:inline}}
 .glass{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}

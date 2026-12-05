@@ -93,7 +93,7 @@ export default function Contact() {
             className="rounded-[28px] bg-white text-[#1E1B4B] p-7 flex items-center justify-between hover:bg-[#F5F3FF] transition-colors group"
           >
             <div>
-              <p className="text-[12px] font-black tracking-[0.18em] opacity-60">
+              <p className="text-[12px] font-black tracking-[0.18em] opacity-70">
                 {tr("loc_call")}
               </p>
               <p className="mt-2 font-black text-[22px] tracking-tight group-hover:scale-105 transition-transform">
@@ -109,7 +109,7 @@ export default function Contact() {
             className="rounded-[28px] bg-[#7C3AED] text-white p-7 flex items-center justify-between hover:bg-[#6D28D9] transition-colors group"
           >
             <div>
-              <p className="text-[12px] font-black tracking-[0.18em] opacity-80">
+              <p className="text-[12px] font-black tracking-[0.18em] opacity-90">
                 {tr("loc_call")}
               </p>
               <p className="mt-2 font-black text-[22px] tracking-tight group-hover:scale-105 transition-transform">
@@ -124,10 +124,10 @@ export default function Contact() {
             href={waLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[28px] bg-[#25D366] text-white p-7 flex items-center justify-between hover:bg-[#128C7E] transition-colors group"
+            className="rounded-[28px] bg-[#0F7B5F] text-white p-7 flex items-center justify-between hover:bg-[#0B6650] transition-colors group"
           >
             <div>
-              <p className="text-[12px] font-black tracking-[0.18em] opacity-80">{tr("loc_wa")}</p>
+              <p className="text-[12px] font-black tracking-[0.18em] opacity-90">{tr("loc_wa")}</p>
               <p className="mt-2 font-black text-[22px] tracking-tight">{waLocal}</p>
             </div>
             <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">

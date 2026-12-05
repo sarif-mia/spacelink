@@ -79,6 +79,7 @@ export default function Payment() {
             {
               name: "Nagad",
               color: "#F6921E",
+              ink: "#C2410C",
               qr: qrNagad,
               light: "#FFF7ED",
             },
@@ -121,7 +122,7 @@ export default function Payment() {
                 <div
                   className="w-[64px] h-[64px] rounded-[18px] flex items-center justify-center text-white font-black text-[18px] shadow-[0_8px_20px_rgba(0,0,0,0.15)] group-hover:scale-110 transition-transform"
                   style={{
-                    background: item.color,
+                    background: item.ink ?? item.color,
                   }}
                 >
                   {item.name[0]}
@@ -129,7 +130,7 @@ export default function Payment() {
                 <h3
                   className="font-black text-[22px] tracking-tight"
                   style={{
-                    color: item.color,
+                    color: item.ink ?? item.color,
                   }}
                 >
                   {item.name}
@@ -147,7 +148,7 @@ export default function Payment() {
                     decoding="async"
                     className="w-[180px] h-[180px] object-contain rounded-[12px]"
                   />
-                  <p className="mt-4 font-black text-[11px] tracking-[0.18em] text-black/50">
+                  <p className="mt-4 font-black text-[11px] tracking-[0.18em] text-black/60">
                     {tr("pay_number")}
                   </p>
                   <p className="mt-1 font-black text-[20px] tracking-tight text-[#1E1B4B] min-h-[28px] flex items-center">

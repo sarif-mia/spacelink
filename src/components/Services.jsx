@@ -139,7 +139,7 @@ export default function Services() {
           >
             {tr("serv_title")}
           </h2>
-          <p className="max-w-[420px] text-[15px] font-semibold text-[#1E1B4B]/60">
+          <p className="max-w-[420px] text-[15px] font-semibold text-[#1E1B4B]/75">
             {tr("serv_sub")}
           </p>
         </div>
@@ -288,7 +288,7 @@ export default function Services() {
               </div>
               <h3 className="mt-5 font-extrabold text-[18px]">{item.t}</h3>
               <p className="mt-2 text-[14px] leading-[1.5] font-semibold text-black/60">{item.d}</p>
-              <div className="mt-4 flex items-center gap-2 text-[11px] font-black text-black/30">
+              <div className="mt-4 flex items-center gap-2 text-[11px] font-black text-black/60">
                 <span className="w-6 h-[2px] bg-current opacity-30 group-hover:w-12 transition-all relative overflow-hidden">
                   <span
                     className="absolute inset-0 bg-[#7C3AED]"

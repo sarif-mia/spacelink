@@ -112,14 +112,14 @@ export default function Packages() {
           >
             {tr("pkg_title")}
           </h2>
-          <p className="mt-3 text-[16px] font-semibold text-[#1E1B4B]/60">{tr("pkg_sub")}</p>
+          <p className="mt-3 text-[16px] font-semibold text-[#1E1B4B]/75">{tr("pkg_sub")}</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {packages.map((item) => (
             <div key={item.name} className="group relative">
               {item.badge && (
                 <div
-                  className={`absolute -top-3 -right-2 z-10 px-3 py-1 rounded-full text-[10px] font-black tracking-widest shadow-lg ${item.badge.includes("VALUE") ? "bg-[#22C55E] text-black rotate-[8deg]" : item.badge.includes("PREMIUM") ? "bg-[#F59E0B] text-black rotate-[-6deg]" : "bg-[#3B82F6] text-white rotate-[6deg]"}`}
+                  className={`absolute -top-3 -right-2 z-10 px-3 py-1 rounded-full text-[10px] font-black tracking-widest shadow-lg ${item.badge.includes("VALUE") ? "bg-[#22C55E] text-black rotate-[8deg]" : item.badge.includes("PREMIUM") ? "bg-[#F59E0B] text-black rotate-[-6deg]" : "bg-[#2563EB] text-white rotate-[6deg]"}`}
                 >
                   {tr(
                     {
@@ -202,7 +202,7 @@ export default function Packages() {
                       <span className="text-[13px] font-black tracking-[0.14em] text-[#1E1B4B]">
                         {tr("pl_" + item.name).toUpperCase()}
                       </span>
-                      <span className="text-[10px] font-bold tracking-widest text-black/40">
+                      <span className="text-[10px] font-bold tracking-widest text-black/60">
                         {item.desc}
                       </span>
                     </div>
@@ -222,7 +222,7 @@ export default function Packages() {
                   >
                     {bnN(item.speed)}
                   </span>
-                  <span className="font-bold text-[15px] text-black/40">{item.unit}</span>
+                  <span className="font-bold text-[15px] text-black/60">{item.unit}</span>
                   <span className="ml-auto text-[10px] font-black px-2 py-1 rounded-full bg-black/[0.04] animate-pulse">
                     BDIX 1000
                   </span>
@@ -231,13 +231,12 @@ export default function Packages() {
                   <span
                     className="font-black text-[26px] tracking-tight"
                     style={{
-                      color: item.color,
-                      filter: "brightness(0.85)",
+                      color: item.ink,
                     }}
                   >
                     {bnN(item.price)}
                   </span>
-                  <span className="text-[12px] font-bold text-black/40">{tr("per_month")}</span>
+                  <span className="text-[12px] font-bold text-black/60">{tr("per_month")}</span>
                 </div>
                 <div className="h-px bg-gradient-to-r from-black/10 via-black/5 to-transparent relative overflow-hidden">
                   <div
@@ -279,7 +278,7 @@ export default function Packages() {
                   href="#coverage"
                   className="mt-1 h-[44px] rounded-full font-black text-[13px] flex items-center justify-center text-white transition-transform active:scale-[0.98] hover:brightness-110"
                   style={{
-                    background: `linear-gradient(135deg, #1E1B4B, ${item.color})`,
+                    background: `linear-gradient(135deg, #1E1B4B, ${item.ink})`,
                     boxShadow: `0 8px 20px ${item.color}40`,
                   }}
                 >

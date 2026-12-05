@@ -89,7 +89,7 @@ export default function WhyUs() {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-cyan-400 to-teal-300 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="absolute -right-6 -top-6 w-24 h-24 rounded-full opacity-20 blur-[12px] bg-cyan-300" />
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative overflow-hidden">
                 <div className="w-[36px] h-[36px] rounded-full border-2 border-white/40 relative">
@@ -117,7 +117,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-lime-300 to-emerald-400 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative">
                 <svg width="36" height="20" viewBox="0 0 36 20" className="overflow-visible">
                   <path
@@ -158,7 +158,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-violet-400 to-fuchsia-400 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative">
                 <span className="text-[26px] relative z-10">⚡</span>
                 <div
@@ -190,7 +190,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-orange-300 to-pink-400 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative">
                 <div
                   className="w-10 h-10 rounded-full bg-pink-500/30 flex items-center justify-center relative"
@@ -235,7 +235,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-cyan-300 to-blue-400 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative overflow-hidden">
                 <div
                   className="flex items-center gap-1"
@@ -272,7 +272,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-indigo-300 to-violet-400 group">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative">
                 <div
                   className="w-8 h-8 bg-gradient-to-br from-indigo-400 to-violet-400"
@@ -303,7 +303,7 @@ export default function WhyUs() {
             </div>
           </div>
           <div className="relative rounded-[28px] p-[1px] bg-gradient-to-br from-amber-300 to-orange-400 group md:col-span-3 lg:col-span-1">
-            <div className="rounded-[27px] bg-white/[0.06] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
+            <div className="rounded-[27px] bg-[#1F1950] backdrop-blur-xl border border-white/10 p-6 md:p-7 h-full flex flex-col gap-4 relative overflow-hidden">
               <div className="w-[56px] h-[56px] rounded-[16px] bg-white/10 flex items-center justify-center relative">
                 <div className="flex flex-col gap-1">
                   {Array.from({

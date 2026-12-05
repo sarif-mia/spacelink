@@ -137,7 +137,7 @@ export default function Coverage() {
             >
               {tr("cov_title")}
             </h2>
-            <p className="mt-2 text-[16px] font-semibold text-[#1E1B4B]/60">{tr("cov_sub")}</p>
+            <p className="mt-2 text-[16px] font-semibold text-[#1E1B4B]/75">{tr("cov_sub")}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               <span className="px-4 py-2 rounded-full bg-[#1E1B4B] text-white font-black text-[12px] inline-flex items-center gap-1.5 relative overflow-hidden">
                 <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
@@ -159,7 +159,7 @@ export default function Coverage() {
                 />
                 {tr("area_mohammadpur")}
               </span>
-              <span className="px-4 py-2 rounded-full bg-white border border-black/10 font-bold text-[12px] text-black/50">
+              <span className="px-4 py-2 rounded-full bg-white border border-black/10 font-bold text-[12px] text-black/60">
                 {tr("cov_only2")}
               </span>
             </div>
@@ -326,7 +326,7 @@ export default function Coverage() {
                   <button
                     type="button"
                     onClick={openWhatsApp}
-                    className="h-[44px] px-6 rounded-full bg-[#25D366] text-white font-black text-[13px] shadow-[0_8px_20px_rgba(37,211,102,0.3)]"
+                    className="h-[44px] px-6 rounded-full bg-[#0F7B5F] text-white font-black text-[13px] shadow-[0_8px_20px_rgba(37,211,102,0.3)]"
                   >
                     {tr("cov_wa")}
                   </button>
