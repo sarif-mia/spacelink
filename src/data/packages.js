@@ -59,7 +59,7 @@ export const PACKAGES = [
   },
   {
     name: "Jupiter",
-    speed: "150",
+    speed: "100",
     unit: "Mbps",
     price: "৳1500",
     color: "#FBBF24",
@@ -72,9 +72,9 @@ export const PACKAGES = [
   },
   {
     name: "Saturn",
-    speed: "200",
+    speed: "150",
     unit: "Mbps",
-    price: "৳3000",
+    price: "৳2000",
     color: "#D9C7A1",
     ink: "#8A6A35",
     orbit: "#E7D8B8",
@@ -85,7 +85,7 @@ export const PACKAGES = [
   },
   {
     name: "Uranus",
-    speed: "250",
+    speed: "200",
     unit: "Mbps",
     price: "৳3000",
     color: "#06B6D4",
